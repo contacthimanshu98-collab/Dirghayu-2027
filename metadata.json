@@ -1,0 +1,6 @@
+{
+  "name": "DIRGHAYU 2027",
+  "description": "Official event management website for DIRGHAYU 2027, the annual pharmaceutical event organized by the Department of Pharmacy, Kathmandu University, Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

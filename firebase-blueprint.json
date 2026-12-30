@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator allowlist record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Publicly readable event configuration editable by administrators.",
+      "type": "object",
+      "properties": {
+        "eventName": { "type": "string", "maxLength": 120 },
+        "editionLabel": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "eventDateDisplay": { "type": "string", "maxLength": 120 },
+        "countdownTargetIso": { "type": "string", "maxLength": 64 },
+        "venueDisplay": { "type": "string", "maxLength": 200 },
+        "venueSubtext": { "type": "string", "maxLength": 240 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "contactPhonePrimary": { "type": "string", "maxLength": 80 },
+        "contactPhoneSecondary": { "type": "string", "maxLength": 80 },
+        "departmentAddress": { "type": "string", "maxLength": 300 },
+        "googleMapsUrl": { "type": "string", "maxLength": 400 },
+        "googleMapsEmbedUrl": { "type": "string", "maxLength": 500 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "previousEditionsNote": { "type": "string", "maxLength": 1200 },
+        "registrationOpenGlobal": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "eventName",
+        "editionLabel",
+        "tagline",
+        "eventDateDisplay",
+        "venueDisplay",
+        "contactEmail",
+        "departmentAddress",
+        "registrationOpenGlobal",
+        "updatedAt"
+      ]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Pharmaceutical event, workshop, competition, seminar, or activity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Pharmaceutical Competitions",
+            "Scientific Presentations",
+            "Workshops",
+            "Seminars",
+            "Academic Activities",
+            "Cultural & Extracurricular"
+          ]
+        },
+        "shortSummary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "dateLabel": { "type": "string", "maxLength": 100 },
+        "timeLabel": { "type": "string", "maxLength": 100 },
+        "venue": { "type": "string", "maxLength": 180 },
+        "eligibility": { "type": "string", "maxLength": 300 },
+        "fee": { "type": "string", "maxLength": 80 },
+        "capacity": { "type": "integer" },
+        "registrationCount": { "type": "integer" },
+        "registrationOpen": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "shortSummary",
+        "description",
+        "dateLabel",
+        "timeLabel",
+        "venue",
+        "eligibility",
+        "fee",
+        "capacity",
+        "registrationCount",
+        "registrationOpen",
+        "published",
+        "featured",
+        "updatedAt"
+      ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Organizing committee member profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "committee": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 160 },
+        "bio": { "type": "string", "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 400 },
+        "displayOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "designation", "committee", "department", "displayOrder", "active", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official public notice or update.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 1800 },
+        "category": { "type": "string", "maxLength": 60 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "pinned": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "body", "category", "dateLabel", "pinned", "published", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Participant registration record containing PII, readable only by verified administrators.",
+      "type": "object",
+      "properties": {
+        "registrationId": { "type": "string", "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 40 },
+        "institution": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "programme": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "academicYear": { "type": "string", "maxLength": 60 },
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventTitle": { "type": "string", "maxLength": 160 },
+        "additionalInfo": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Waitlisted", "Cancelled"] },
+        "lookupKey": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lockKey": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "registrationId",
+        "fullName",
+        "email",
+        "phone",
+        "institution",
+        "programme",
+        "academicYear",
+        "eventId",
+        "eventTitle",
+        "status",
+        "lookupKey",
+        "lockKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RegistrationStatusLookup": {
+      "title": "RegistrationStatusLookup",
+      "description": "Non-PII lookup projection keyed by registration ID + email hash for exact-get participant verification.",
+      "type": "object",
+      "properties": {
+        "registrationId": { "type": "string", "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventTitle": { "type": "string", "maxLength": 160 },
+        "participantInitials": { "type": "string", "maxLength": 16 },
+        "institution": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Waitlisted", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "registrationId",
+        "eventId",
+        "eventTitle",
+        "participantInitials",
+        "institution",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RegistrationLock": {
+      "title": "RegistrationLock",
+      "description": "Atomic duplicate-prevention lock document keyed by eventId + email hash.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "registrationId": { "type": "string", "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "registrationId", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Issued participation or merit certificate verifiable publicly by exact verification ID.",
+      "type": "object",
+      "properties": {
+        "certificateId": { "type": "string", "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "participantName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "institution": { "type": "string", "maxLength": 200 },
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventTitle": { "type": "string", "maxLength": 160 },
+        "roleOrAward": { "type": "string", "maxLength": 120 },
+        "registrationId": { "type": "string", "maxLength": 64 },
+        "issuedDate": { "type": "string", "maxLength": 60 },
+        "signatoryName": { "type": "string", "maxLength": 120 },
+        "signatoryTitle": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["Draft", "Approved", "Issued", "Revoked"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "certificateId",
+        "participantName",
+        "institution",
+        "eventId",
+        "eventTitle",
+        "roleOrAward",
+        "issuedDate",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inbound inquiry submitted through the public contact form.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Unread", "Reviewed", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified administrator roster controlling RBAC access."
+    },
+    "/siteSettings/{settingsId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site metadata, countdown target, venue, and contact information."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Event directory records; published events are publicly readable."
+    },
+    "/team/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Organizing committee directory profiles."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official notices and updates."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "PII-protected participant registrations; admin-only reads/updates/deletes."
+    },
+    "/registrationStatus/{lookupKey}": {
+      "schema": { "$ref": "#/entities/RegistrationStatusLookup" },
+      "description": "Non-PII exact-ID status verification lookup document."
+    },
+    "/registrationLocks/{lockKey}": {
+      "schema": { "$ref": "#/entities/RegistrationLock" },
+      "description": "Atomic lock preventing duplicate email registration per event."
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Certificates verifiable by exact ID when Issued."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries; admin-only reads."
+    }
+  }
+}
